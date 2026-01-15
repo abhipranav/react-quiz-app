@@ -1,0 +1,183 @@
+* {
+    box-sizing: border-box;
+}
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Inter", sans-serif;
+    color: #293264;
+}
+
+#app {
+    position: relative;
+    top: 8rem;
+    width: 550px;
+    height: 550px;
+    max-width: 550px;
+    background: #F5F7FB;
+    overflow: hidden;
+}
+
+#root {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+}
+main {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* was center */
+    align-items: center;
+}
+
+#yellow-svg,
+#purple-svg {
+    position: absolute;
+    z-index: 0;
+    pointer-events: none;
+    transition: transform 320ms ease, width 320ms ease, opacity 320ms ease;
+    transform-origin: center;
+}
+
+/* Top-right yellow blob */
+#yellow-svg {
+    top: 0px;
+    right: 0px;
+    width: 200px;
+    height: auto;
+}
+
+/* Bottom-left light-blue blob (kept id as purple-svg) */
+#purple-svg {
+    left: 0;
+    bottom: 0;
+    width: 150px;
+    height: auto;
+}
+
+#app.quiz-mode #yellow-svg {
+    top: -30px;
+    right: -30px;
+
+}
+
+#app.quiz-mode #purple-svg {
+    left: -30px;
+    bottom: -30px;
+    width: 120px;
+}
+
+.start-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.start-page h1 {
+    font-family: "Karla", sans-serif;
+    margin-bottom: 0.5rem;
+}
+
+.start-page button,
+button {
+    color: #F5F7FB;
+    text-align: center;
+    font-size: 1rem;
+    padding: 1em 1.8em;
+    border: none;
+    border-radius: 0.9375rem;
+    background: #4D5B9E;
+    cursor: pointer;
+}
+
+.start-page p {
+    margin: 0 0 2rem;
+    font-weight: 400;
+}
+
+fieldset {
+    border: none;
+    margin-block: 0.5rem;
+}
+form {
+    max-height: 420px;
+    overflow-y: auto;
+    padding-right: 1rem;
+    margin: 2.5em 4.5em 1.25em;
+}
+form legend {
+    margin-bottom: 0.5rem;
+    font-family: "Karla", sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+}
+.options,
+.option-label {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.option-label {
+    font-size: 0.64rem;
+    margin-bottom: 0.5rem;
+    border-radius: 0.49638rem;
+    border: 0.794px solid #4D5B9E;
+    margin-right: 0.8rem;
+    padding: 0.25rem 1rem;
+    cursor: pointer;
+}
+
+form:not(.results) input[type="radio"]:checked + .option-label {
+  background-color: #D6DBF5; /* Checked state background */
+  border-color: #28a745;
+  color: white;
+}
+.correct {
+    background-color: #94D7A2;
+}
+.wrong {
+    background-color: #F8BCBC;
+}
+
+form label {
+  position: relative; /* keep hidden input anchored to label */
+  display: inline-flex;
+  align-items: center;
+}
+
+form label input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+.submit-btn {
+    padding: 0.7rem 1.4rem;
+    font-size: 0.64rem;
+    font-weight: 600;
+}
+.game-over {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+}
+.result-line {
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 700;   
+}
+
+.play-again {
+    font-size: 0.64rem;
+}
